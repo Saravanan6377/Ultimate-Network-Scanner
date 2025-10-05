@@ -1,0 +1,6 @@
+Flask
+Flask-Cors
+scapy
+psutil
+mac-vendor-lookup
+netifaces

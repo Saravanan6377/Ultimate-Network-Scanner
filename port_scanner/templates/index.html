@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Network Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Ultimate Network Scanner</h1>
+            <p>Discover devices and probe for open ports on your network.</p>
+        </header>
+
+        <div class="scan-config">
+            <div class="config-item">
+                <label for="target_ip">Specific IP (or leave blank for discovery)</label>
+                <input type="text" id="target_ip" placeholder="e.g., 192.168.1.1">
+            </div>
+
+            <div class="config-item">
+                <label for="scan_mode">Scan Technique</label>
+                <select id="scan_mode">
+                    <option value="tcp_connect" selected>TCP Connect (Reliable)</option>
+                    <option value="fin_scan">FIN Scan (Stealth)</option>
+                </select>
+            </div>
+
+            <div class="config-item">
+                <label for="scan-type">Port Selection</label>
+                <select id="scan-type">
+                    <option value="common" selected>Common Ports</option>
+                    <option value="custom">Custom Ports</option>
+                </select>
+            </div>
+
+            <div class="config-item" id="custom-ports-container" style="display:none;">
+                <label for="custom-ports">Custom Ports (e.g., 80,443 or 1-1024)</label>
+                <input type="text" id="custom-ports" placeholder="80,443 or 1-1024">
+            </div>
+
+            <div class="config-item">
+                <button id="scan-button">Start Scan</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Note:</strong> A "FIN Scan" is a stealth technique that may help bypass some firewalls but is less
+            reliable and may not work on Windows targets. If a scan finds no open ports, a firewall on the target device
+            may be blocking the probes.
+        </div>
+
+        <div id="status-log-container">
+            <h3>Live Status Log</h3>
+            <div id="status-log"></div>
+        </div>
+
+        <div class="results-container">
+            <h2>Discovered Devices</h2>
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Hostname</th>
+                        <th>MAC Address</th>
+                        <th>Vendor</th>
+                        <th>Open Ports (Service Name)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Results will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
